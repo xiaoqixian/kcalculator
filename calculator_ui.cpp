@@ -31,7 +31,8 @@ CalculatorUI::~CalculatorUI()
 void CalculatorUI::setupUI()
 {
     setWindowTitle("Calculator");
-    setFixedSize(320, 540);
+    setMinimumSize(280, 420);
+    resize(340, 520);
 
     m_mainLayout = new QVBoxLayout(this);
     m_mainLayout->setContentsMargins(0, 0, 0, 0);
@@ -39,13 +40,13 @@ void CalculatorUI::setupUI()
 
     // ---- Title Bar ----
     QWidget *titleBar = new QWidget(this);
-    titleBar->setFixedHeight(32);
+    titleBar->setFixedHeight(28);
     titleBar->setObjectName("titleBar");
     QHBoxLayout *titleLayout = new QHBoxLayout(titleBar);
     titleLayout->setContentsMargins(12, 0, 12, 0);
     m_titleLabel = new QLabel("Standard", titleBar);
     m_titleLabel->setObjectName("titleLabel");
-    m_titleLabel->setStyleSheet("color: #e0e0e0; font-size: 12px;");
+    m_titleLabel->setStyleSheet("color: #666666; font-size: 12px; font-weight: 500;");
     titleLayout->addWidget(m_titleLabel);
     titleLayout->addStretch();
     m_mainLayout->addWidget(titleBar);
@@ -53,16 +54,16 @@ void CalculatorUI::setupUI()
     // ---- Display Area ----
     QWidget *displayWidget = new QWidget(this);
     displayWidget->setObjectName("displayWidget");
-    displayWidget->setFixedHeight(110);
+    displayWidget->setMinimumHeight(80);
     QVBoxLayout *displayLayout = new QVBoxLayout(displayWidget);
     displayLayout->setContentsMargins(16, 8, 16, 8);
-    displayLayout->setSpacing(4);
+    displayLayout->setSpacing(2);
 
     m_expressionLabel = new QLabel("", displayWidget);
     m_expressionLabel->setObjectName("expressionLabel");
     m_expressionLabel->setAlignment(Qt::AlignRight | Qt::AlignBottom);
-    m_expressionLabel->setStyleSheet("color: #9b9b9b; font-size: 13px;");
-    m_expressionLabel->setFixedHeight(20);
+    m_expressionLabel->setStyleSheet("color: #888888; font-size: 12px; background: transparent;");
+    m_expressionLabel->setFixedHeight(18);
     displayLayout->addWidget(m_expressionLabel);
 
     m_displayEdit = new QLineEdit("0", displayWidget);
@@ -73,7 +74,7 @@ void CalculatorUI::setupUI()
         "QLineEdit {"
         "  background-color: transparent;"
         "  border: none;"
-        "  color: #ffffff;"
+        "  color: #1a1a1a;"
         "  font-size: 36px;"
         "  font-weight: 300;"
         "  padding: 0px;"
@@ -86,19 +87,24 @@ void CalculatorUI::setupUI()
     // ---- Button Panel ----
     m_buttonPanel = new QWidget(this);
     m_buttonPanel->setObjectName("buttonPanel");
-    m_buttonPanel->setStyleSheet("background-color: #1e1e1e;");
     QVBoxLayout *buttonPanelLayout = new QVBoxLayout(m_buttonPanel);
-    buttonPanelLayout->setContentsMargins(6, 6, 6, 6);
+    buttonPanelLayout->setContentsMargins(6, 2, 6, 6);
     buttonPanelLayout->setSpacing(0);
 
-    // Memory Row (5 buttons)
+    // Memory Row (5 buttons) - short height, less than width
     QHBoxLayout *memoryRow = new QHBoxLayout();
     memoryRow->setSpacing(0);
+    memoryRow->setContentsMargins(0, 0, 0, 0);
     m_btnMC = createButton("MC", CalculatorButton::Memory, -1, -1);
     m_btnMR = createButton("MR", CalculatorButton::Memory, -1, -1);
     m_btnMPlus = createButton("M+", CalculatorButton::Memory, -1, -1);
     m_btnMMinus = createButton("M-", CalculatorButton::Memory, -1, -1);
     m_btnMS = createButton("MS", CalculatorButton::Memory, -1, -1);
+    m_btnMC->setFixedHeight(26);
+    m_btnMR->setFixedHeight(26);
+    m_btnMPlus->setFixedHeight(26);
+    m_btnMMinus->setFixedHeight(26);
+    m_btnMS->setFixedHeight(26);
     memoryRow->addWidget(m_btnMC);
     memoryRow->addWidget(m_btnMR);
     memoryRow->addWidget(m_btnMPlus);
@@ -109,7 +115,7 @@ void CalculatorUI::setupUI()
 
     // Button Grid (4 columns x 6 rows)
     QGridLayout *grid = new QGridLayout();
-    grid->setSpacing(4);
+    grid->setSpacing(2);
     grid->setContentsMargins(0, 0, 0, 0);
 
     // Row 0: %  CE  C  ⌫
@@ -197,13 +203,13 @@ void CalculatorUI::setupStyleSheet()
             font-family: "Segoe UI", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
         }
         #titleBar {
-            background-color: #1e1e1e;
+            background-color: #f6f6f6;
         }
         #displayWidget {
-            background-color: #1e1e1e;
+            background-color: #ffffff;
         }
         #buttonPanel {
-            background-color: #1e1e1e;
+            background-color: #f0f0f0;
         }
     )");
 }

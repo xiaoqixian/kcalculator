@@ -31,6 +31,7 @@ private:
     QString buttonColor() const;
     QString buttonHoverColor() const;
     QString buttonPressedColor() const;
+    QString buttonTextColor() const;
 
     ButtonType m_type;
 };
