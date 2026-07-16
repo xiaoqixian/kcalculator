@@ -24,9 +24,7 @@ CalculatorUI::CalculatorUI(QWidget *parent)
     connectFunctionButtons();
 }
 
-CalculatorUI::~CalculatorUI()
-{
-}
+CalculatorUI::~CalculatorUI() {}
 
 void CalculatorUI::setupUI()
 {

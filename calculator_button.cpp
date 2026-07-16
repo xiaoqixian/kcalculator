@@ -28,32 +28,51 @@ void CalculatorButton::setupStyle()
     QString pressedColor = buttonPressedColor();
     QString textColor = buttonTextColor();
 
-    QString style = QString(R"(
-        QPushButton {
-            background-color: %1;
-            color: %4;
-            border: 1px solid #d0d0d0;
-            border-radius: 4px;
-            font-size: 16px;
-            font-weight: 400;
-            padding: 4px;
-            margin: 1px;
-        }
-        QPushButton:hover {
-            background-color: %2;
-            border: 1px solid #b0b0b0;
-        }
-        QPushButton:pressed {
-            background-color: %3;
-        }
-    )").arg(bgColor, hoverColor, pressedColor, textColor);
+    QString style;
+    if (m_type == Memory) {
+        // Memory buttons: borderless, panel background, matching hover
+        style = QString(R"(
+            QPushButton {
+                background-color: %1;
+                color: %4;
+                border: none;
+                border-radius: 4px;
+                font-size: 11px;
+                font-weight: 400;
+                padding: 1px;
+                margin: 1px;
+            }
+            QPushButton:hover {
+                background-color: %2;
+            }
+            QPushButton:pressed {
+                background-color: %3;
+            }
+        )").arg(bgColor, hoverColor, pressedColor, textColor);
+    } else {
+        style = QString(R"(
+            QPushButton {
+                background-color: %1;
+                color: %4;
+                border: 1px solid #d0d0d0;
+                border-radius: 4px;
+                font-size: 16px;
+                font-weight: 400;
+                padding: 4px;
+                margin: 1px;
+            }
+            QPushButton:hover {
+                background-color: %2;
+                border: 1px solid #b0b0b0;
+            }
+            QPushButton:pressed {
+                background-color: %3;
+            }
+        )").arg(bgColor, hoverColor, pressedColor, textColor);
+    }
 
     // Adjust font size for different button types
-    if (m_type == Memory) {
-        style.replace("font-size: 16px", "font-size: 11px");
-        style.replace("padding: 4px", "padding: 1px");
-        style.replace("margin: 1px", "margin: 1px");
-    } else if (m_type == Function) {
+    if (m_type == Function) {
         style.replace("font-size: 16px", "font-size: 15px");
     } else if (m_type == Clear) {
         style.replace("font-size: 16px", "font-size: 15px");

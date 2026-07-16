@@ -9,7 +9,7 @@ int main(int argc, char *argv[])
     QApplication app(argc, argv);
 
     // Set application-wide attributes
-    QApplication::setApplicationName("KCalculator2");
+    QApplication::setApplicationName("KCalculator");
     QApplication::setApplicationVersion("1.0");
     QApplication::setOrganizationName("KCalculator");
 

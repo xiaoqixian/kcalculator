@@ -1,2 +1,4 @@
 build
 avante.md
+compile_commands.json
+.cache
