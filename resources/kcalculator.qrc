@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>themes/default.json</file>
+        <file>themes/dark.json</file>
+    </qresource>
+</RCC>
